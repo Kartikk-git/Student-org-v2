@@ -20,6 +20,12 @@ empty states, never sample rows.
 There is no guest mode. An account must sign in, and a new account must finish the
 student profile before the main app opens.
 
+## Screenshots
+
+| Home | Tasks | Calendar | Profile |
+|---|---|---|---|
+| <img src="docs/store-listing/screenshots/home.png" width="200" alt="Home dashboard with courses, Up next task and attendance"> | <img src="docs/store-listing/screenshots/tasks.png" width="200" alt="Tasks grouped by due date"> | <img src="docs/store-listing/screenshots/calendar.png" width="200" alt="Calendar month grid with attendance streak and agenda"> | <img src="docs/store-listing/screenshots/profile.png" width="200" alt="Profile with reminder settings"> |
+
 ## Stack
 
 | Layer | Choice |

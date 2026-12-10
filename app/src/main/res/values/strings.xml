@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Student Organizer</string>
+    <string name="reminder_channel_tasks">Task reminders</string>
+    <string name="reminder_channel_tasks_desc">Alerts before task deadlines</string>
+    <string name="reminder_channel_checkin">Daily check-in</string>
+    <string name="reminder_channel_checkin_desc">A reminder to mark attendance</string>
+    <string name="notification_task_title">Task reminder</string>
+    <string name="notification_checkin_title">Daily check-in</string>
+    <string name="notification_checkin_body">Mark today\'s attendance in Student Organizer.</string>
+</resources>

@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Notebook page -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeColor="#2A2822"
+        android:pathData="M40,30h26a6,6 0,0 1,6 6v36a6,6 0,0 1,-6 6h-26a6,6 0,0 1,-6 -6v-36a6,6 0,0 1,6 -6z" />
+    <!-- Gold bookmark ribbon -->
+    <path
+        android:fillColor="#E3B22F"
+        android:strokeWidth="3"
+        android:strokeColor="#2A2822"
+        android:pathData="M60,30h10v24l-5,-5 -5,5z" />
+    <!-- Written lines -->
+    <path
+        android:fillColor="#2A2822"
+        android:pathData="M40,42h16v4.5h-16z" />
+    <path
+        android:fillColor="#2A2822"
+        android:pathData="M40,52h16v4.5h-16z" />
+    <path
+        android:fillColor="#2A2822"
+        android:pathData="M40,62h12v4.5h-12z" />
+    <!-- Done badge -->
+    <path
+        android:fillColor="#E3B22F"
+        android:strokeWidth="3"
+        android:strokeColor="#FFFDF5"
+        android:pathData="M70,62m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="3.4"
+        android:strokeColor="#FFFDF5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M65,72l4,4.5 6.5,-8" />
+</vector>

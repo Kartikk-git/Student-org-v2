@@ -5,117 +5,269 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClassNest — App Screenshots</title>
 <style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #e5e5ea;
+    --paper: #f5f2ea;
+    --gold: #8a6d1f;
+    --blue: #29558f;
+    --plum: #6a3a72;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f5f5f7; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
-  header { padding: 48px 20px 24px; text-align: center; border-bottom: 1px solid #d2d2d7; }
-  h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
-  p.sub { font-size: 17px; color: #86868b; max-width: 640px; margin: 0 auto; }
-  .intro { max-width: 900px; margin: 30px auto 40px; font-size: 16px; color: #4b4b4f; line-height: 1.6; text-align: center; }
-  .gallery { max-width: 1000px; margin: 0 auto 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; padding: 0 20px; }
-  .card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform .15s ease, box-shadow .15s ease; border: 1px solid #e5e5ea; display: flex; flex-direction: column; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
-  .card img { width: 100%; height: auto; display: block; aspect-ratio: 9 / 19; object-fit: cover; background: #000; }
-  .card body { padding: 16px 16px 20px; }
-  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.2px; }
-  .card p { font-size: 13px; color: #6e6e73; line-height: 1.45; }
-  .group { margin: 40px 20px; }
-  .group h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 16px; text-align: center; color: #1d1d1f; }
-  .muted { font-size: 13px; color: #86868b; text-align: center; margin-top: 32px; }
-  @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #fbf8f1 0%, #f3efe5 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  header { padding: 56px 20px 28px; text-align: center; }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--muted);
+    font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  }
+  h1 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin: 16px 0 8px; }
+  .sub { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto; line-height: 1.5; }
+  main { max-width: 1120px; margin: 0 auto; padding: 0 20px 72px; }
+  section { margin-top: 56px; }
+  .section-head { text-align: center; margin-bottom: 24px; }
+  .section-head h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+  .section-head p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 22px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 22px;
+    padding: 12px 12px 16px; text-align: center;
+    box-shadow: 0 10px 26px rgba(29, 29, 31, 0.07);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(29, 29, 31, 0.12); }
+  .card img {
+    width: 100%; height: auto; display: block; border-radius: 14px;
+    aspect-ratio: 9 / 20; object-fit: cover; background: #111;
+    border: 1px solid var(--line);
+  }
+  .card h3 { font-size: 15px; font-weight: 650; margin: 12px 0 4px; letter-spacing: -0.1px; }
+  .card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .tag {
+    display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; letter-spacing: .03em;
+  }
+  .tag.self { background: #f7efd2; color: #6f5715; }
+  .tag.org { background: #efe6f0; color: #5c2f63; }
+  .tag.intro { background: #e7eef8; color: #234a7d; }
+  footer { text-align: center; padding: 28px 20px 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 32px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 8px 8px 12px; border-radius: 18px; }
+    .card h3 { font-size: 13px; }
+    .card p { font-size: 11.5px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
+  <span class="badge">v1.0.0 · ClassNest</span>
   <h1>ClassNest</h1>
-  <p class="sub">Institution platform &nbsp;·&nbsp; Organization / Self modes</p>
+  <p class="sub">One app, two ways to use it. A private on-device organiser for <b>Self</b> mode, and
+  connected Student, Faculty and Administration portals for <b>Organization</b> mode.</p>
 </header>
 
-<div class="intro">
-  ClassNest is a Compose-first student organiser. After onboarding the user chooses <b>Self</b> (local, offline) or
-  <b>Organization</b> (Student / Faculty / Administration portals checked against Supabase). These screenshots were
-  captured directly from the running dev build on Android.
-</div>
+<main>
 
-<div class="group">
-  <h2>Onboarding &amp; Mode Choice</h2>
-  <div class="gallery">
-    <div class="card">
-      <img src="app/01-splash.png" alt="Splash">
-      <body><h3>Splash</h3><p>ClassNest branding on launch.</p></body>
+  <section>
+    <div class="section-head">
+      <h2>Self-mode organiser</h2>
+      <p>Manual, local and offline — courses, tasks, notes, calendar and attendance stored only on the device.</p>
     </div>
-    <div class="card">
-      <img src="app/02-onboarding.png" alt="Onboarding">
-      <body><h3>Onboarding</h3><p>First-run welcome flow.</p></body>
+    <div class="grid">
+      <div class="card">
+        <img src="../store-listing/screenshots/home.png" alt="Home dashboard with courses, Up next task and attendance">
+        <h3>Home</h3>
+        <p>Live counts, per-course summaries, next deadline and attendance.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="../store-listing/screenshots/tasks.png" alt="Tasks grouped by due date">
+        <h3>Tasks</h3>
+        <p>Deadlines grouped by due date, with filters, priorities and course links.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="../store-listing/screenshots/calendar.png" alt="Calendar month grid with attendance streak and agenda">
+        <h3>Calendar</h3>
+        <p>Swipeable month grid, per-day agenda and one-tap attendance.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="../store-listing/screenshots/profile.png" alt="Profile with student record and reminder settings">
+        <h3>Profile</h3>
+        <p>Student record, appearance, reminders and app mode.</p>
+        <span class="tag self">Self mode</span>
+      </div>
     </div>
-    <div class="card">
-      <img src="app/05-modechoice.png" alt="Mode choice">
-      <body><h3>Mode choice</h3><p>Organization vs Self selection.</p></body>
-    </div>
-  </div>
-</div>
+  </section>
 
-<div class="group">
-  <h2>Self Mode (local, offline)</h2>
-  <div class="gallery">
-    <div class="card">
-      <img src="app/06-self-signin.png" alt="Self sign-in">
-      <body><h3>Sign in</h3><p>Local account sign-in.</p></body>
+  <section>
+    <div class="section-head">
+      <h2>Onboarding &amp; mode choice</h2>
+      <p>Pick Self (local, offline) or Organization (institution portals) after the first-run tour.</p>
     </div>
-    <div class="card">
-      <img src="app/08-self-create-filled.png" alt="Create account">
-      <body><h3>Create account</h3><p>Name, email, password registration.</p></body>
+    <div class="grid">
+      <div class="card">
+        <img src="app/01-splash.png" alt="ClassNest splash screen">
+        <h3>Splash</h3>
+        <p>ClassNest branding on launch.</p>
+        <span class="tag intro">Onboarding</span>
+      </div>
+      <div class="card">
+        <img src="app/02-onboarding.png" alt="Onboarding page one">
+        <h3>Onboarding</h3>
+        <p>Everything in one calm place.</p>
+        <span class="tag intro">Onboarding</span>
+      </div>
+      <div class="card">
+        <img src="app/03-onboarding-calendar.png" alt="Onboarding page two: See your week before it starts">
+        <h3>Onboarding · Week</h3>
+        <p>A calendar that turns classes and deadlines into a clear plan.</p>
+        <span class="tag intro">Onboarding</span>
+      </div>
+      <div class="card">
+        <img src="app/04-onboarding-progress.png" alt="Onboarding page three: Build momentum, one day at a time">
+        <h3>Onboarding · Momentum</h3>
+        <p>Check-ins, visual progress and gentle nudges.</p>
+        <span class="tag intro">Onboarding</span>
+      </div>
+      <div class="card">
+        <img src="app/05-mode-choice.png" alt="Choose Organization or Self mode">
+        <h3>Choose your mode</h3>
+        <p>Organization for institutions, Self for one person.</p>
+        <span class="tag intro">Mode choice</span>
+      </div>
     </div>
-    <div class="card">
-      <img src="app/09-self-profile-personal.png" alt="Profile setup">
-      <body><h3>Profile wizard</h3><p>Personal details step.</p></body>
-    </div>
-    <div class="card">
-      <img src="app/18-self-main-home.png" alt="Home dashboard">
-      <body><h3>Home dashboard</h3><p>Courses, tasks, notes, attendance.</p></body>
-    </div>
-    <div class="card">
-      <img src="app/19-self-profile.png" alt="Profile screen">
-      <body><h3>Profile</h3><p>Student record + app mode section.</p></body>
-    </div>
-    <div class="card">
-      <img src="app/20-self-profile-appmode.png" alt="App mode section">
-      <body><h3>App mode</h3><p>Self vs Organization toggle.</p></body>
-    </div>
-  </div>
-</div>
+  </section>
 
-<div class="group">
-  <h2>Organization Mode (institution portals)</h2>
-  <div class="gallery">
-    <div class="card">
-      <img src="app/22-org-rolechoice.png" alt="Role choice">
-      <body><h3>Role choice</h3><p>Teacher / Student / Administration.</p></body>
+  <section>
+    <div class="section-head">
+      <h2>Self mode — local &amp; offline</h2>
+      <p>Local PBKDF2 account, a required four-step student profile, then the organiser opens.</p>
     </div>
-    <div class="card">
-      <img src="app/23-org-student-login.png" alt="Student login">
-      <body><h3>Student portal</h3><p>Sign-in, register, reset password.</p></body>
+    <div class="grid">
+      <div class="card">
+        <img src="app/06-self-sign-in.png" alt="Self mode sign in">
+        <h3>Sign in</h3>
+        <p>Private by default, on this device.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="app/07-self-create-account.png" alt="Create a local account for Self mode">
+        <h3>Create account</h3>
+        <p>Name, email and password stored locally.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="app/08-self-profile-personal.png" alt="Student profile wizard — personal details">
+        <h3>Profile · Personal</h3>
+        <p>Full name and roll / enrollment number.</p>
+        <span class="tag self">Profile setup</span>
+      </div>
+      <div class="card">
+        <img src="app/09-self-profile-course.png" alt="Student profile wizard — course and branch">
+        <h3>Profile · Course</h3>
+        <p>Programme and department.</p>
+        <span class="tag self">Profile setup</span>
+      </div>
+      <div class="card">
+        <img src="app/10-self-profile-year.png" alt="Student profile wizard — year, semester and section">
+        <h3>Profile · Year</h3>
+        <p>Current year, semester and section.</p>
+        <span class="tag self">Profile setup</span>
+      </div>
+      <div class="card">
+        <img src="app/11-self-profile-contact.png" alt="Student profile wizard — contact details">
+        <h3>Profile · Contact</h3>
+        <p>Phone number, guardian phone and address.</p>
+        <span class="tag self">Profile setup</span>
+      </div>
+      <div class="card">
+        <img src="app/12-self-home.png" alt="Self mode home dashboard with empty state">
+        <h3>Home</h3>
+        <p>Fresh account shows honest empty states.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="app/13-self-profile.png" alt="Profile with the real student record">
+        <h3>Profile</h3>
+        <p>The real saved student record.</p>
+        <span class="tag self">Self mode</span>
+      </div>
+      <div class="card">
+        <img src="app/14-self-profile-app-mode.png" alt="Profile App mode section">
+        <h3>App mode</h3>
+        <p>Switch between Self and Organization mode.</p>
+        <span class="tag self">Self mode</span>
+      </div>
     </div>
-    <div class="card">
-      <img src="app/25-org-faculty-login.png" alt="Faculty login">
-      <body><h3>Faculty portal</h3><p>Teacher sign-in (blue accent).</p></body>
-    </div>
-    <div class="card">
-      <img src="app/27-org-admin-login.png" alt="Admin login">
-      <body><h3>Administration portal</h3><p>Admin sign-in (plum accent).</p></body>
-    </div>
-    <div class="card">
-      <img src="app/29-org-student-register.png" alt="Student register">
-      <body><h3>Student registration</h3><p>Creates PENDING account for admin approval.</p></body>
-    </div>
-    <div class="card">
-      <img src="app/31-org-forgot-password.png" alt="Forgot password">
-      <body><h3>Password reset</h3><p>Recovery link via email.</p></body>
-    </div>
-  </div>
-</div>
+  </section>
 
-<p class="muted">ClassNest · Student Organizer v2 · Built with Kotlin + Jetpack Compose + Supabase Free</p>
+  <section>
+    <div class="section-head">
+      <h2>Organization mode — institution portals</h2>
+      <p>Student, Faculty and Administration portals with their own accent identities and server-checked gates.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <img src="app/15-org-mode-switch.png" alt="Mode chooser when already in Self mode">
+        <h3>Switch from Self</h3>
+        <p>Each mode keeps its own data.</p>
+        <span class="tag org">Organization</span>
+      </div>
+      <div class="card">
+        <img src="app/16-org-role-choice.png" alt="Choose your portal: Teacher, Student, Other">
+        <h3>Choose your portal</h3>
+        <p>Teacher, Student, or Other for Administration.</p>
+        <span class="tag org">Organization</span>
+      </div>
+      <div class="card">
+        <img src="app/17-org-student-sign-in.png" alt="Student portal sign in">
+        <h3>Student sign in</h3>
+        <p>Gold-accented Student portal.</p>
+        <span class="tag org">Student</span>
+      </div>
+      <div class="card">
+        <img src="app/18-org-student-register.png" alt="Student account registration">
+        <h3>Student registration</h3>
+        <p>New accounts wait for administrator approval.</p>
+        <span class="tag org">Student</span>
+      </div>
+      <div class="card">
+        <img src="app/19-org-faculty-sign-in.png" alt="Faculty portal sign in">
+        <h3>Faculty sign in</h3>
+        <p>Deep-blue Faculty portal; accounts created by admin.</p>
+        <span class="tag org">Faculty</span>
+      </div>
+      <div class="card">
+        <img src="app/20-org-admin-sign-in.png" alt="Administration portal sign in">
+        <h3>Administration sign in</h3>
+        <p>Plum Administration portal for office staff.</p>
+        <span class="tag org">Administration</span>
+      </div>
+      <div class="card">
+        <img src="app/21-org-forgot-password.png" alt="Password reset confirmation message">
+        <h3>Password reset</h3>
+        <p>Requests a reset link for the portal account.</p>
+        <span class="tag org">Account recovery</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ClassNest · Student Organizer v2 · Kotlin + Jetpack Compose + Supabase Free tier
+</footer>
 
 </body>
 </html>

@@ -141,7 +141,7 @@ fun SplashScreen(onFinished: suspend () -> Unit) {
             Spacer(Modifier.height(30.dp))
 
             Text(
-                text = "Student",
+                text = "Class",
                 style = MaterialTheme.typography.displaySmall.copy(
                     brush = Brush.linearGradient(
                         listOf(colors.gradientStart, colors.gradientMiddle)
@@ -149,7 +149,7 @@ fun SplashScreen(onFinished: suspend () -> Unit) {
                 ),
             )
             Text(
-                text = "Organizer",
+                text = "Nest",
                 style = MaterialTheme.typography.displaySmall.copy(
                     brush = Brush.linearGradient(
                         listOf(colors.gradientEnd, colors.gradientStart)
@@ -158,7 +158,7 @@ fun SplashScreen(onFinished: suspend () -> Unit) {
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Plan. Track. Thrive.",
+                text = "One app, two ways to use it",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -184,7 +184,7 @@ fun SplashScreen(onFinished: suspend () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "v${shortVersion()} · on-device",
+                text = "v${shortVersion()} · ClassNest",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -136,7 +136,7 @@ fun ProfileSetupScreen(
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = if (state.isEditing) "STUDENT RECORD" else "STUDENT ORGANIZER",
+                    text = if (state.isEditing) "STUDENT RECORD" else "CLASSNEST · SELF MODE",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     letterSpacing = 1.4.sp,

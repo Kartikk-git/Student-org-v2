@@ -91,6 +91,19 @@ internal val InkInverseSurface = Color(0xFFEFEEED)
 internal val InkInverseOnSurface = Color(0xFF1F1E1B)
 internal val InkInversePrimary = Color(0xFF3B3A36)
 
+/**
+ * Accent tokens for one Organization portal. Students keep the warm paper/gold
+ * identity; Faculty and Administration get their own treatment so the three
+ * login screens and shells read differently at a glance.
+ */
+@Immutable
+data class PortalPalette(
+    val accent: Color,
+    val onAccent: Color,
+    val container: Color,
+    val onContainer: Color,
+)
+
 @Immutable
 data class OrganizerColors(
     val gradientStart: Color,
@@ -105,6 +118,9 @@ data class OrganizerColors(
     val glass: Color,
     val glassBorder: Color,
     val glassStrong: Color,
+    val studentPortal: PortalPalette,
+    val facultyPortal: PortalPalette,
+    val adminPortal: PortalPalette,
 )
 
 internal val DarkOrganizerColors = OrganizerColors(
@@ -121,6 +137,24 @@ internal val DarkOrganizerColors = OrganizerColors(
     glass = Color(0xE0242423),
     glassBorder = Color(0xFF3A3936),
     glassStrong = Color(0xFF2A2A28),
+    studentPortal = PortalPalette(
+        accent = Color(0xFFEFC74E),
+        onAccent = Color(0xFF2B2300),
+        container = Color(0xFF4A3E12),
+        onContainer = Color(0xFFFFE9A8),
+    ),
+    facultyPortal = PortalPalette(
+        accent = Color(0xFF7FB3F0),
+        onAccent = Color(0xFF0B1F36),
+        container = Color(0xFF1E344F),
+        onContainer = Color(0xFFD8E9FF),
+    ),
+    adminPortal = PortalPalette(
+        accent = Color(0xFFD3A6E0),
+        onAccent = Color(0xFF2A1230),
+        container = Color(0xFF40254A),
+        onContainer = Color(0xFFF5DFFB),
+    ),
 )
 
 internal val LightOrganizerColors = OrganizerColors(
@@ -137,6 +171,24 @@ internal val LightOrganizerColors = OrganizerColors(
     glass = Color(0xEFFFFDF5),
     glassBorder = Color(0xFFE6DCC2),
     glassStrong = Color(0xFFFFFDF5),
+    studentPortal = PortalPalette(
+        accent = Color(0xFF8A6D00),
+        onAccent = Color(0xFFFFFDF5),
+        container = Color(0xFFFFF0C7),
+        onContainer = Color(0xFF3A2C00),
+    ),
+    facultyPortal = PortalPalette(
+        accent = Color(0xFF1D4E89),
+        onAccent = Color(0xFFFFFFFF),
+        container = Color(0xFFE3EEF9),
+        onContainer = Color(0xFF0F2C50),
+    ),
+    adminPortal = PortalPalette(
+        accent = Color(0xFF5B2A5E),
+        onAccent = Color(0xFFFFFFFF),
+        container = Color(0xFFF3E6F5),
+        onContainer = Color(0xFF321538),
+    ),
 )
 
 val LocalOrganizerColors = staticCompositionLocalOf { DarkOrganizerColors }

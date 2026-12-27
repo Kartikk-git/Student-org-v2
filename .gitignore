@@ -1,4 +1,9 @@
 *.iml
+/.env
+/supabase/.env
+/supabase/.temp/
+/.supabase/
+/supabase/.branches/
 .gradle/
 build/
 .idea/

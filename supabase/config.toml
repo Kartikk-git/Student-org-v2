@@ -1,0 +1,3 @@
+# ClassNest Supabase CLI configuration.
+# Cloud project linkage lives in supabase/.temp, which is gitignored.
+project_id = "classnest"

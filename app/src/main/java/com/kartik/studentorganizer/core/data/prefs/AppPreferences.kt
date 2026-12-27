@@ -2,6 +2,7 @@ package com.kartik.studentorganizer.core.data.prefs
 
 import android.content.Context
 import com.kartik.studentorganizer.core.designsystem.theme.ThemeMode
+import com.kartik.studentorganizer.core.model.AppMode
 import com.kartik.studentorganizer.core.model.ReminderLead
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,23 @@ class AppPreferences(
     private val _onboardingCompleted =
         MutableStateFlow(prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false))
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
+
+    // New installs finish onboarding with an explicit UNDECIDED marker so they
+    // always see the Organization/Self choice, even after process death. An
+    // install from before modes existed has no stored key and keeps its local
+    // Self account by default.
+    private val _appMode = MutableStateFlow(initialAppMode())
+    val appMode: StateFlow<AppMode?> = _appMode.asStateFlow()
+
+    private fun initialAppMode(): AppMode? {
+        val stored = prefs.getString(KEY_APP_MODE, null)
+        if (stored != null) {
+            return if (stored == MODE_UNDECIDED) null else AppMode.fromStorage(stored)
+        }
+        if (!prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false)) return null
+        prefs.edit().putString(KEY_APP_MODE, AppMode.SELF.storageValue).apply()
+        return AppMode.SELF
+    }
 
     private val _themeMode =
         MutableStateFlow(ThemeMode.fromStorage(prefs.getString(KEY_THEME_MODE, null)))
@@ -57,8 +75,17 @@ class AppPreferences(
     val checkInReminderEnabled: StateFlow<Boolean> = _checkInReminderEnabled.asStateFlow()
 
     fun completeOnboarding() {
-        prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETED, true).apply()
+        prefs.edit()
+            .putBoolean(KEY_ONBOARDING_COMPLETED, true)
+            .putString(KEY_APP_MODE, MODE_UNDECIDED)
+            .apply()
         _onboardingCompleted.value = true
+        _appMode.value = null
+    }
+
+    fun setAppMode(mode: AppMode) {
+        prefs.edit().putString(KEY_APP_MODE, mode.storageValue).apply()
+        _appMode.value = mode
     }
 
     fun setThemeMode(mode: ThemeMode) {
@@ -130,6 +157,8 @@ class AppPreferences(
     private companion object {
         const val PREFS_NAME = "student_organizer_prefs"
         const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
+        const val KEY_APP_MODE = "app_mode"
+        const val MODE_UNDECIDED = "UNDECIDED"
         const val KEY_THEME_MODE = "theme_mode"
         const val KEY_LOGGED_IN = "logged_in"
         const val KEY_USER_ID = "user_id"

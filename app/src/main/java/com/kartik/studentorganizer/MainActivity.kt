@@ -1,5 +1,6 @@
 package com.kartik.studentorganizer
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,9 +15,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val container = (application as StudentOrganizerApp).container
+        // Auth e-mail/password-reset redirects arrive as classnest:// intents.
+        // AppContainer ignores them in Self mode, so Self never touches Supabase.
+        lifecycleScope.launch { container.handleAuthDeepLink(intent) }
+
         setContent {
             StudentOrganizerRoot(container)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val container = (application as StudentOrganizerApp).container
+        lifecycleScope.launch { container.handleAuthDeepLink(intent) }
     }
 
     override fun onResume() {

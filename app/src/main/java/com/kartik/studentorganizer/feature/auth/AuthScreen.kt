@@ -132,13 +132,13 @@ fun AuthScreen(
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(
-                    text = "STUDENT ORGANIZER",
+                    text = "CLASSNEST · SELF MODE",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     letterSpacing = 1.4.sp,
                 )
                 Text(
-                    text = "Private by default · on this device",
+                    text = "Private by default - on this device",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -154,7 +154,7 @@ fun AuthScreen(
         )
         Text(
             text = if (isRegister) {
-                "Create a local account. Your notes and semesters stay on this phone."
+                "Create a local account for Self mode. Your notes and semesters stay on this phone."
             } else {
                 "Sign in to pick up exactly where you left off."
             },
@@ -350,15 +350,16 @@ fun AuthScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                text = "New here? Create an account",
+                text = "New here? Create a local account",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.labelLarge,
             )
         }
 
         Text(
-            text = "Accounts and study data are stored only on this device. " +
-                "There is no cloud sync or password recovery yet.",
+            text = "Self mode is manual and local. Accounts and study data are stored " +
+                "only on this device - nothing is synced to the cloud. Institution " +
+                "accounts sign in through Organization mode instead.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

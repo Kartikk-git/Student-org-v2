@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
 }
 
@@ -14,6 +15,18 @@ val keystorePropertiesFile = rootProject.file("keystore.properties")
 if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
+
+// Backend connection values come from the gitignored local.properties. Only the
+// public project URL and publishable key ever belong here; never a secret key
+// or database password.
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.inputStream().use { localProperties.load(it) }
+}
+
+fun quotedBuildConfig(value: String?): String =
+    "\"${(value ?: "").trim().replace("\\", "\\\\").replace("\"", "\\\"")}\""
 
 android {
     namespace = "com.kartik.studentorganizer"
@@ -34,6 +47,45 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    flavorDimensions += "env"
+    productFlavors {
+        // Development build: installs beside an existing prod app because of the
+        // .dev suffix, and talks only to the classnest-dev Supabase project.
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            buildConfigField(
+                "String",
+                "SUPABASE_URL",
+                quotedBuildConfig(localProperties.getProperty("SUPABASE_URL_DEV")),
+            )
+            buildConfigField(
+                "String",
+                "SUPABASE_PUBLISHABLE_KEY",
+                quotedBuildConfig(localProperties.getProperty("SUPABASE_PUBLISHABLE_KEY_DEV")),
+            )
+            buildConfigField("String", "APP_ENV", "\"dev\"")
+        }
+        // Production build: uses the default applicationId and the prod project.
+        // Values stay blank until classnest-prod exists; the app shows a clear
+        // "not connected" state instead of crashing.
+        create("prod") {
+            dimension = "env"
+            buildConfigField(
+                "String",
+                "SUPABASE_URL",
+                quotedBuildConfig(localProperties.getProperty("SUPABASE_URL_PROD")),
+            )
+            buildConfigField(
+                "String",
+                "SUPABASE_PUBLISHABLE_KEY",
+                quotedBuildConfig(localProperties.getProperty("SUPABASE_PUBLISHABLE_KEY_PROD")),
+            )
+            buildConfigField("String", "APP_ENV", "\"prod\"")
         }
     }
 
@@ -115,7 +167,16 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.serialization.json)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+
+    implementation(platform(libs.supabase.bom))
+    implementation(libs.supabase.auth)
+    implementation(libs.supabase.postgrest)
+    implementation(libs.supabase.storage)
+    implementation(libs.supabase.realtime)
+    implementation(libs.supabase.functions)
+    implementation(libs.ktor.client.okhttp)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

@@ -9,8 +9,9 @@ onboarding, pick **Self** (the original manual, local-only organiser) or **Organ
 Faculty and Administration portals with separate login screens and shells). Organization accounts are
 checked against `public.users` after Supabase Auth, with pending-approval, wrong-portal, rejected,
 disabled, offline and not-configured gates plus a password-recovery screen. The dev project is wired
-through `local.properties`; Supabase migrations and Edge Functions live in `supabase/` and still need
-to be applied/deployed to the cloud project (see the setup guide).
+through `local.properties`; migrations `0001`+`0002` are applied and the four Phase 1 Edge
+Functions are deployed on the dev project, with student registration smoke-tested end to end
+(see the setup guide).
 
 The Self-mode organiser includes the paper-and-ink theme, animated navigation, PBKDF2 accounts with
 launch-time session re-validation, a required four-step student profile, the Room v4 schema with real

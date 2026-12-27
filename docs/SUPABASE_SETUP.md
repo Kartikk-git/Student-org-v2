@@ -1,9 +1,10 @@
 # Supabase Setup & Shipping Guide (ClassNest)
 
 > Status: setup guide and as-built notes for this repository (revised 2026-12-27). The dev project
-> (`classnest-dev` Free plan) is wired through `local.properties`, and the Phase 1 app code plus the
-> SQL/Edge Function sources in `supabase/` are written. Applying the migrations/Edge Functions to
-> the cloud project is still a manual step (§6, §7); the prod project does not exist yet.
+> (`classnest-dev` Free plan) is wired through `local.properties`; migrations `0001`+`0002` are
+> applied, the four Phase 1 Edge Functions are deployed (ACTIVE v1), Confirm email is OFF, and
+> student registration was end-to-end smoke-tested. Still remaining: bootstrap the first admin
+> (§6.4) and rotate any exposed secret. The prod project does not exist yet.
 > Settings, limits and version pins below were checked against Supabase's pricing/limits docs and
 > Maven Central on 2026-12-27; re-check them before starting, because hosted plans change.
 >
@@ -35,11 +36,19 @@ For ClassNest, each Supabase piece has one simple job:
 
 **Where ClassNest stands:** the `classnest-dev` project already exists on the Free plan and its URL
 and publishable key are in the gitignored `local.properties`; the Phase 1 Android code and the SQL /
-Edge Function sources in `supabase/` are written. **Still to do by you:** apply
-`supabase/migrations/0001…` + `0002…` in the dev SQL Editor, bootstrap the first admin, deploy
-the four Phase 1 Edge Functions (§6, §7), and for the pilot turn **Confirm email** off
-(Authentication → Providers → Email): `/auth/v1/settings` reports `mailer_autoconfirm: false` on
-`classnest-dev`, meaning confirmation e-mails are currently required. Create `classnest-prod` only
+Edge Function sources in `supabase/` are written and **applied to the dev project (2026-12-27)**:
+migrations `0001` + `0002` were run via the Management API (tables `users`, `registration_requests`,
+`admission_enquiries`, `audit_logs`, all with RLS enabled; the five registration/admission RPCs;
+five private Storage buckets), the four Phase 1 Edge Functions were deployed with the Supabase CLI
+(all ACTIVE v1), and **Confirm email was turned off** (`mailer_autoconfirm: true` via
+`PATCH /v1/projects/<ref>/config/auth`). Student registration was smoke-tested end to end
+(sign-up -> `register-student` -> PENDING `public.users` + `registration_requests` rows, then
+cleaned up). Because the SQL was applied over the Management API rather than `supabase db push`,
+the CLI migration-history table has no rows for `0001`/`0002`; if this project later moves to
+CLI-driven migrations, repair the history first or keep applying SQL the same way. **Still to do
+by you:** bootstrap the first administrator (§5/§6.4: dashboard Auth user + SQL), revoke the
+personal access token used for setup, and rotate any server secret key that was ever exposed.
+Create `classnest-prod` only
 before the real pilot. You
 still need a password manager and two-factor authentication on your Supabase/GitHub/Google accounts.
 If a server secret key was ever exposed outside the Supabase dashboard, rotate it first — the app
@@ -207,9 +216,11 @@ In the `classnest-dev` dashboard:
      session with Supabase before importing it (Organization mode only - Self ignores the link
      without building the client or making a network call).
    - **Check the live setting:** `GET <project>/auth/v1/settings` reports `mailer_autoconfirm`.
-     It is `true` when Confirm email is off. A `false` value (what `classnest-dev` reported while
-     Phase 1 was being verified) means confirmation e-mails are required, so `register-student`
-     cannot run right after sign-up - turn **Confirm email** off before testing registration.
+     It is `true` when Confirm email is off. A `false` value means confirmation e-mails are
+     required, so `register-student` cannot run right after sign-up - turn **Confirm email** off
+     before testing registration. (`classnest-dev` was switched to `true` during setup on
+     2026-12-27 via Management API `PATCH /v1/projects/<ref>/config/auth` with
+     `{"mailer_autoconfirm": true}`.)
 4. **Password settings:** minimum length 8 or more; require a mix if the institution wants it.
    (Leaked-password protection is listed as a Pro feature in the current pricing table; do not
    rely on it for the pilot.)
@@ -696,8 +707,9 @@ call). That method:
   email/password signs in and completes `register-student` via `recoverExistingSignup`. Pilot setup
   keeps Confirm email **off** so registration runs immediately. Re-registering the same Auth email
   after a partial failure signs in and finishes the RPC only if no `public.users` row exists.
-  `classnest-dev` reported `mailer_autoconfirm: false` (confirmation required) while Phase 1 was
-  verified, so turn Confirm email off there before testing registration.
+  `classnest-dev` was switched to Confirm email **off** during setup (2026-12-27, Management API
+  `PATCH /config/auth`); `/auth/v1/settings` now reports `mailer_autoconfirm: true`, and an
+  end-to-end smoke test (sign-up -> `register-student` -> PENDING rows -> cleanup) passed.
 - **Gate (`OrganizationGateScreen` / `OrganizationGateViewModel`):** after login or session restore,
   reads the caller's own `public.users` row via RLS. States: `Active` → matching role shell
   (`StudentShell`, `FacultyShell`, `AdministrationShell`); `PendingApproval` (student) → waiting
@@ -851,13 +863,15 @@ A small, testable slice that proves the risky parts before building every screen
 2. **Android wiring (done):** dev/prod flavours, `INTERNET`, deep-link intent filter,
    supabase-kt 3.2.6 + Ktor 3.3.1 engine, lazy `AppContainer` client, mode/role/login/gate
    navigation and Self-mode isolation; `:app:testDevDebugUnitTest` passes and the dev APK builds.
-3. **Database foundation (SQL written, not yet applied):** apply `0001_identity_and_audit.sql`
-   and `0002_registration_and_admissions.sql`; create the first admin via Auth dashboard +
-   bootstrap SQL; run the RLS checks in Section 6.5.
-4. **Edge Functions (written, not yet deployed):** `register-student` creates the PENDING
+3. **Database foundation (applied 2026-12-27):** `0001_identity_and_audit.sql` and
+   `0002_registration_and_admissions.sql` applied to `classnest-dev` via the Management API;
+   still pending: create the first admin via Auth dashboard + bootstrap SQL, and run the RLS
+   checks in Section 6.5 with a real signed-in user.
+4. **Edge Functions (deployed 2026-12-27, ACTIVE v1):** `register-student` creates the PENDING
    `public.users` row + `registration_requests`; `approve-student` / `reject-student` are the
-   admin-only transactions; `raise-admission-enquiry` records/link enquiries. Test
-   positive/negative cases with curl/PowerShell and from the Android client. Activating a
+   admin-only transactions; `raise-admission-enquiry` records/link enquiries. Smoke-tested
+   2026-12-27 (unauthenticated invoke -> 401; full registration -> 201 PENDING, cleaned up);
+   still test approve/reject/enquiry happy paths once an admin exists. Activating a
    student and auto-populating required subjects arrives with the academic tables (step 6).
 5. **Auth gates + onboarding (done):** onboarding **Self/Organization** choice, role choice
    Teacher/Student/Other (Admin), three separate login screens and shells, pending/disabled/

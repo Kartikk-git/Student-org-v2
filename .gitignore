@@ -5,7 +5,10 @@
 /.supabase/
 /supabase/.branches/
 .gradle/
+.kotlin/
 build/
+*.apk
+*.aab
 .idea/
 /local.properties
 /.idea/caches

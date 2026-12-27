@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassNest — App Screenshots</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f5f5f7; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
+  header { padding: 48px 20px 24px; text-align: center; border-bottom: 1px solid #d2d2d7; }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  p.sub { font-size: 17px; color: #86868b; max-width: 640px; margin: 0 auto; }
+  .intro { max-width: 900px; margin: 30px auto 40px; font-size: 16px; color: #4b4b4f; line-height: 1.6; text-align: center; }
+  .gallery { max-width: 1000px; margin: 0 auto 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; padding: 0 20px; }
+  .card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform .15s ease, box-shadow .15s ease; border: 1px solid #e5e5ea; display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+  .card img { width: 100%; height: auto; display: block; aspect-ratio: 9 / 19; object-fit: cover; background: #000; }
+  .card body { padding: 16px 16px 20px; }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.2px; }
+  .card p { font-size: 13px; color: #6e6e73; line-height: 1.45; }
+  .group { margin: 40px 20px; }
+  .group h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 16px; text-align: center; color: #1d1d1f; }
+  .muted { font-size: 13px; color: #86868b; text-align: center; margin-top: 32px; }
+  @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ClassNest</h1>
+  <p class="sub">Institution platform &nbsp;·&nbsp; Organization / Self modes</p>
+</header>
+
+<div class="intro">
+  ClassNest is a Compose-first student organiser. After onboarding the user chooses <b>Self</b> (local, offline) or
+  <b>Organization</b> (Student / Faculty / Administration portals checked against Supabase). These screenshots were
+  captured directly from the running dev build on Android.
+</div>
+
+<div class="group">
+  <h2>Onboarding &amp; Mode Choice</h2>
+  <div class="gallery">
+    <div class="card">
+      <img src="app/01-splash.png" alt="Splash">
+      <body><h3>Splash</h3><p>ClassNest branding on launch.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/02-onboarding.png" alt="Onboarding">
+      <body><h3>Onboarding</h3><p>First-run welcome flow.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/05-modechoice.png" alt="Mode choice">
+      <body><h3>Mode choice</h3><p>Organization vs Self selection.</p></body>
+    </div>
+  </div>
+</div>
+
+<div class="group">
+  <h2>Self Mode (local, offline)</h2>
+  <div class="gallery">
+    <div class="card">
+      <img src="app/06-self-signin.png" alt="Self sign-in">
+      <body><h3>Sign in</h3><p>Local account sign-in.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/08-self-create-filled.png" alt="Create account">
+      <body><h3>Create account</h3><p>Name, email, password registration.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/09-self-profile-personal.png" alt="Profile setup">
+      <body><h3>Profile wizard</h3><p>Personal details step.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/18-self-main-home.png" alt="Home dashboard">
+      <body><h3>Home dashboard</h3><p>Courses, tasks, notes, attendance.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/19-self-profile.png" alt="Profile screen">
+      <body><h3>Profile</h3><p>Student record + app mode section.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/20-self-profile-appmode.png" alt="App mode section">
+      <body><h3>App mode</h3><p>Self vs Organization toggle.</p></body>
+    </div>
+  </div>
+</div>
+
+<div class="group">
+  <h2>Organization Mode (institution portals)</h2>
+  <div class="gallery">
+    <div class="card">
+      <img src="app/22-org-rolechoice.png" alt="Role choice">
+      <body><h3>Role choice</h3><p>Teacher / Student / Administration.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/23-org-student-login.png" alt="Student login">
+      <body><h3>Student portal</h3><p>Sign-in, register, reset password.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/25-org-faculty-login.png" alt="Faculty login">
+      <body><h3>Faculty portal</h3><p>Teacher sign-in (blue accent).</p></body>
+    </div>
+    <div class="card">
+      <img src="app/27-org-admin-login.png" alt="Admin login">
+      <body><h3>Administration portal</h3><p>Admin sign-in (plum accent).</p></body>
+    </div>
+    <div class="card">
+      <img src="app/29-org-student-register.png" alt="Student register">
+      <body><h3>Student registration</h3><p>Creates PENDING account for admin approval.</p></body>
+    </div>
+    <div class="card">
+      <img src="app/31-org-forgot-password.png" alt="Forgot password">
+      <body><h3>Password reset</h3><p>Recovery link via email.</p></body>
+    </div>
+  </div>
+</div>
+
+<p class="muted">ClassNest · Student Organizer v2 · Built with Kotlin + Jetpack Compose + Supabase Free</p>
+
+</body>
+</html>

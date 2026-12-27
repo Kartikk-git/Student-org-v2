@@ -3,8 +3,9 @@
 > Status: setup guide and as-built notes for this repository (revised 2026-12-27). The dev project
 > (`classnest-dev` Free plan) is wired through `local.properties`; migrations `0001`+`0002` are
 > applied, the four Phase 1 Edge Functions are deployed (ACTIVE v1), Confirm email is OFF, and
-> student registration was end-to-end smoke-tested. Still remaining: bootstrap the first admin
-> (§6.4) and rotate any exposed secret. The prod project does not exist yet.
+> student registration was end-to-end smoke-tested, and the first administrator was bootstrapped
+> (2026-12-27; credentials are deliberately not recorded here). Still remaining: rotate any
+> exposed secret. The prod project does not exist yet.
 > Settings, limits and version pins below were checked against Supabase's pricing/limits docs and
 > Maven Central on 2026-12-27; re-check them before starting, because hosted plans change.
 >
@@ -45,9 +46,10 @@ five private Storage buckets), the four Phase 1 Edge Functions were deployed wit
 (sign-up -> `register-student` -> PENDING `public.users` + `registration_requests` rows, then
 cleaned up). Because the SQL was applied over the Management API rather than `supabase db push`,
 the CLI migration-history table has no rows for `0001`/`0002`; if this project later moves to
-CLI-driven migrations, repair the history first or keep applying SQL the same way. **Still to do
-by you:** bootstrap the first administrator (§5/§6.4: dashboard Auth user + SQL), revoke the
-personal access token used for setup, and rotate any server secret key that was ever exposed.
+CLI-driven migrations, repair the history first or keep applying SQL the same way. The first
+administrator was bootstrapped on 2026-12-27 (Auth user + ADMIN/ACTIVE `public.users` row;
+credentials are deliberately not recorded in this repo). **Still to do by you:** revoke setup
+tokens when finished with them, and rotate any server secret key that was ever exposed.
 Create `classnest-prod` only
 before the real pilot. You
 still need a password manager and two-factor authentication on your Supabase/GitHub/Google accounts.
@@ -865,8 +867,8 @@ A small, testable slice that proves the risky parts before building every screen
    navigation and Self-mode isolation; `:app:testDevDebugUnitTest` passes and the dev APK builds.
 3. **Database foundation (applied 2026-12-27):** `0001_identity_and_audit.sql` and
    `0002_registration_and_admissions.sql` applied to `classnest-dev` via the Management API;
-   still pending: create the first admin via Auth dashboard + bootstrap SQL, and run the RLS
-   checks in Section 6.5 with a real signed-in user.
+   first admin bootstrapped 2026-12-27 (credentials kept out of the repo); still pending: run
+   the RLS checks in Section 6.5 with student/teacher test users.
 4. **Edge Functions (deployed 2026-12-27, ACTIVE v1):** `register-student` creates the PENDING
    `public.users` row + `registration_requests`; `approve-student` / `reject-student` are the
    admin-only transactions; `raise-admission-enquiry` records/link enquiries. Smoke-tested

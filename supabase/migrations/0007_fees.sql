@@ -12,6 +12,7 @@ create table if not exists public.counters (
 );
 revoke all on table public.counters from public, anon, authenticated;
 grant all on table public.counters to service_role;
+alter table public.counters enable row level security;
 
 create table if not exists public.fee_heads (
     id          uuid primary key default gen_random_uuid(),

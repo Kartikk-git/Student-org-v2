@@ -8,6 +8,7 @@ import com.kartik.studentorganizer.core.data.prefs.AppPreferences
 import com.kartik.studentorganizer.core.data.repository.AuthRepository
 import com.kartik.studentorganizer.core.data.repository.OrganizationAuthRepository
 import com.kartik.studentorganizer.core.data.repository.OrganizerRepository
+import com.kartik.studentorganizer.core.data.repository.PortalRepository
 import com.kartik.studentorganizer.core.data.repository.ProfileRepository
 import com.kartik.studentorganizer.core.data.repository.UserRepository
 import com.kartik.studentorganizer.core.model.AppMode
@@ -73,6 +74,14 @@ class AppContainer(context: Context) {
 
     val organizationAuthRepository: OrganizationAuthRepository by lazy {
         OrganizationAuthRepository(supabaseClient)
+    }
+
+    /**
+     * Organization-mode portal data owner. Built lazily so Self mode never
+     * instantiates the Supabase client through this property.
+     */
+    val portalRepository: PortalRepository by lazy {
+        PortalRepository(supabaseClient)
     }
 
     private val _passwordRecovery = MutableStateFlow(false)

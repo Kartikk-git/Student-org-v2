@@ -70,6 +70,7 @@ create table if not exists public.poll_responses (
 create index if not exists poll_responses_poll_idx on public.poll_responses (poll_id);
 revoke all on table public.poll_responses from public, anon, authenticated;
 grant all on table public.poll_responses to service_role;
+alter table public.poll_responses enable row level security;
 
 -- -------------------------------------------------------------------------
 -- RLS
@@ -186,12 +187,12 @@ begin
     elsif v_type = 'EVERYONE' then return 'All students and teachers';
     elsif v_type = 'ROLE' then return 'All ' || lower(coalesce(p_audience ->> 'role', ''));
     elsif v_type = 'SECTION' then
-        select coalesce(s.name || ' (' || coalesce(p.name, '') || ')', 'Class') into v_text
+        select coalesce(s.label || ' (' || coalesce(p.name, '') || ')', 'Class') into v_text
         from public.sections s left join public.programmes p on p.id = s.programme_id
         where s.id = (p_audience ->> 'section_id')::uuid;
         return coalesce(v_text, 'Class');
     elsif v_type = 'OFFERING' then
-        select o.subject_name || ' - ' || coalesce(sec.name, '') into v_text
+        select o.subject_name || ' - ' || coalesce(sec.label, '') into v_text
         from public.offerings o left join public.sections sec on sec.id = o.section_id
         where o.id = (p_audience ->> 'offering_id')::uuid;
         return coalesce(v_text, 'Subject');
@@ -330,7 +331,7 @@ begin
                 select * into v_section from public.sections where id = (v_audience ->> 'section_id')::uuid;
                 if v_section.id is null then raise exception 'not_found' using errcode = 'P0001'; end if;
                 if v_section.class_teacher_id is distinct from p_actor_id then raise exception 'forbidden' using errcode = 'P0001'; end if;
-                v_summary := 'My class: ' || v_section.name;
+                v_summary := 'My class: ' || v_section.label;
             else
                 raise exception 'forbidden' using errcode = 'P0001';
             end if;
@@ -458,7 +459,7 @@ begin
                 select * into v_section from public.sections where id = (v_audience ->> 'section_id')::uuid;
                 if v_section.id is null then raise exception 'not_found' using errcode = 'P0001'; end if;
                 if v_section.class_teacher_id is distinct from p_actor_id then raise exception 'forbidden' using errcode = 'P0001'; end if;
-                v_summary := 'My class: ' || v_section.name;
+                v_summary := 'My class: ' || v_section.label;
             else
                 raise exception 'forbidden' using errcode = 'P0001';
             end if;
